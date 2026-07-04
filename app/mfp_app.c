@@ -318,6 +318,7 @@ static void mfp_app_free(MfpApp* app) {
         mfp_listener_stop(emu);
         if(emu->writes_count > 0 && app->allow_overwrite) {
             memcpy(app->blocks, emu->blocks, sizeof(app->blocks));
+            mfp_listener_export_keys(emu, app);
             mfp_storage_save_modifications(
                 app, app->modified_save_path, sizeof(app->modified_save_path));
         }

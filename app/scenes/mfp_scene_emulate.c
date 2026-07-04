@@ -85,8 +85,8 @@ bool mfp_scene_emulate_on_event(void* ctx, SceneManagerEvent event) {
     MfpApp* app = ctx;
 
     if(event.type == SceneManagerEventTypeBack) {
-        EmulateState state = (EmulateState)scene_manager_get_scene_state(
-            app->scene_manager, MfpSceneEmulate);
+        EmulateState state =
+            (EmulateState)scene_manager_get_scene_state(app->scene_manager, MfpSceneEmulate);
 
         if(state == EmulateStateRunning) {
             notification_message(app->notifications, &sequence_blink_stop);
@@ -103,6 +103,7 @@ bool mfp_scene_emulate_on_event(void* ctx, SceneManagerEvent event) {
 
                 if(writes > 0 && app->allow_overwrite) {
                     memcpy(app->blocks, emu->blocks, sizeof(app->blocks));
+                    mfp_listener_export_keys(emu, app);
                     if(mfp_storage_save_modifications(
                            app, app->modified_save_path, sizeof(app->modified_save_path))) {
                         app->modified_saved = true;
@@ -151,6 +152,7 @@ void mfp_scene_emulate_on_exit(void* ctx) {
         mfp_listener_stop(emu);
         if(emu->writes_count > 0 && app->allow_overwrite) {
             memcpy(app->blocks, emu->blocks, sizeof(app->blocks));
+            mfp_listener_export_keys(emu, app);
             if(mfp_storage_save_modifications(
                    app, app->modified_save_path, sizeof(app->modified_save_path))) {
                 app->modified_saved = true;
