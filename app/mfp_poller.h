@@ -9,10 +9,9 @@
 #define MFP_MAX_BLOCKS 256
 /* MIFARE Plus sector counts per NXP MF1PLUSx0y1 spec:
  *
- * "2K" card (MF1PLUS80):
- *   16 data sectors × 4 blocks × 16 bytes = 1024 bytes user data
- *   Plus 16 × 2 × 16 = 512 bytes of sector keys (stored in trailer blocks)
- *   NXP markets as "2K" counting keys + user memory.
+ * "2K" card (MIFARE Plus S/X 2K):
+ *   32 sectors × 4 blocks × 16 bytes = 2048 bytes user data, 64 AES keys.
+ *   (A real MFP 2K has 32 sectors — matches the card the U-Prox encoder enrolls.)
  *
  * "4K" card (MF1PLUS60):
  *   32 small sectors × 4 blocks + 8 large sectors × 16 blocks = 40 sectors
@@ -20,7 +19,7 @@
  *
  * Enum values match NXP's marketing names, not raw user-data size.
  */
-#define MFP_SECTORS_2K 16
+#define MFP_SECTORS_2K 32
 #define MFP_SECTORS_4K 40
 
 typedef enum {
@@ -30,7 +29,7 @@ typedef enum {
 } MfpSecurityLevel;
 
 typedef enum {
-    MfpSize2K = 0, /* MF1PLUS80, 16 sectors, 1024 B user data */
+    MfpSize2K = 0, /* MIFARE Plus 2K, 32 sectors, 2048 B user data */
     MfpSize4K = 1, /* MF1PLUS60, 40 sectors, 4096 B user data */
 } MfpCardSize;
 

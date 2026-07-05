@@ -628,12 +628,12 @@ void mfp_listener_set_from_app(MfpListener* instance, const MfpApp* app) {
     instance->iso_data->ats_data.tb_1 = 0x80;
     instance->iso_data->ats_data.tc_1 = 0x02; /* CID supported */
 
-    /* Historical bytes C1 05 21 30 00 77 C1 (app author's generic test card).
-     * NB: setting these to the real U-Prox card's ATS (C1 05 2F 2F 01 BC D6)
-     * made the encoder recognise the "genuine" card and stall at auth Part1
-     * forever (never sends Part2). The generic bytes let it run the plain
-     * enrollment flow, so keep them. */
-    static const uint8_t hist[] = {0xC1, 0x05, 0x21, 0x30, 0x00, 0x77, 0xC1};
+    /* Historical bytes matched to card-2 (04964622BE7580) — the MFP 2K the
+     * U-Prox encoder successfully enrolls — so the emulation presents as an
+     * enrollable card. NB: an earlier try at the *other* real card's ATS
+     * (C1 05 2F 2F 01 BC D6) stalled the encoder at auth Part1, but that was
+     * before the ISO14443-4 framing fix. */
+    static const uint8_t hist[] = {0xC1, 0x05, 0x2F, 0x2F, 0x00, 0x35, 0xC7};
     simple_array_init(instance->iso_data->ats_data.t1_tk, sizeof(hist));
     memcpy(simple_array_get_data(instance->iso_data->ats_data.t1_tk), hist, sizeof(hist));
 }
